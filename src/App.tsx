@@ -141,6 +141,29 @@ const projects = [
   },
   {
     number: '03',
+    name: 'Empeb Link — Digital Growth & Technology',
+    type: 'Company website · Live website',
+    summary:
+      'A brand-led digital presence for Empeb Link, presenting its technology and digital growth services through a clear, modern website experience.',
+    problem:
+      'Businesses need a clear way to understand what a digital partner does, how its services connect, and what the next step is. The website brings those messages together in one focused experience.',
+    approach:
+      'Combined a distinctive black, ivory, and gold visual direction with concise service positioning, a structured work and approach narrative, and clear conversion paths. The experience positions Empeb Link as an independent digital and technology partner.',
+    features: [
+      'Digital growth and technology service positioning',
+      'Distinctive Empeb Link brand presentation',
+      'Structured services, work, and approach sections',
+      'Marketing audit call to action',
+      'Contact-focused conversion paths',
+      'Responsive website experience',
+    ],
+    stack: ['Website design', 'Frontend development', 'Brand identity', 'Netlify deployment'],
+    theme: 'green',
+    visual: 'empeblink',
+    liveUrl: 'https://empeblink.netlify.app/',
+  },
+  {
+    number: '04',
     name: 'EmpebSocial',
     type: 'In development · Product direction',
     summary:
@@ -250,6 +273,39 @@ function ProductVisual({ type }: { type: string }) {
             <img src="/images/platform-control-centre/admin-sign-in.webp" alt="Restricted Platform Control Centre administrator sign-in" loading="lazy" />
           </div>
           <figcaption><span>03 / ADMIN ACCESS</span><p>A dedicated sign-in experience for authorized platform administrators.</p></figcaption>
+        </figure>
+      </div>
+    )
+  }
+
+  if (type === 'empeblink') {
+    return (
+      <div className="project-screenshot-showcase project-screenshot-showcase-empeblink">
+        <figure className="project-screenshot">
+          <div className="project-screenshot-frame">
+            <img
+              src="/images/empeblink/homepage.webp"
+              alt="Empeb Link homepage presenting digital growth and technology services"
+              loading="lazy"
+            />
+          </div>
+          <figcaption>
+            <span>01 / WEBSITE HOMEPAGE</span>
+            <p>The Empeb Link brand experience, service positioning, and primary contact paths.</p>
+          </figcaption>
+        </figure>
+        <figure className="project-screenshot">
+          <div className="project-screenshot-frame">
+            <img
+              src="/images/empeblink/marketing-audit.webp"
+              alt="Empeb Marketing Audit interface preview on the Empeb Link website"
+              loading="lazy"
+            />
+          </div>
+          <figcaption>
+            <span>02 / MARKETING AUDIT</span>
+            <p>A preview of the marketing intelligence workspace being developed to help businesses review their digital presence and identify growth opportunities.</p>
+          </figcaption>
         </figure>
       </div>
     )
@@ -627,6 +683,11 @@ function App() {
                     <span>ACTUAL PRODUCT SCREENS</span>
                     <span>LeadFlow Match + Deal Intelligence</span>
                   </div>
+                ) : project.visual === 'empeblink' ? (
+                  <div className="visual-caption">
+                    <span>LIVE WEBSITE + PRODUCT PREVIEW</span>
+                    <span>Empeb Link homepage and Marketing Audit interface</span>
+                  </div>
                 ) : (
                   <div className="visual-caption">
                     <span>INTERFACE CONCEPT</span>
@@ -663,8 +724,14 @@ function App() {
                       <span key={tech}>{tech}</span>
                     ))}
                   </div>
-                  <div className="placeholder-links" aria-label="Project links not yet configured">
-                    <span>Live URL / add link</span>
+                  <div className="placeholder-links" aria-label="Project links">
+                    {'liveUrl' in project && project.liveUrl ? (
+                      <a href={project.liveUrl} target="_blank" rel="noopener noreferrer">
+                        Visit live website <Icon name="arrow" size={14} />
+                      </a>
+                    ) : (
+                      <span>Live URL / add link</span>
+                    )}
                     <span>Code URL / add link</span>
                   </div>
                 </div>
